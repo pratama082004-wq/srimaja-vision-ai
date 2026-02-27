@@ -1,0 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Poppins:wght@300;400;600;800&display=swap');
+
+:root {
+    --g-blue: #4285F4;
+    --g-red: #EA4335;
+    --g-yellow: #FBBC05;
+    --g-green: #34A853;
+    --bg-dark: #050608;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body.vision-body {
+    background-color: var(--bg-dark);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Background Tech Grid & Aurora */
+.tech-grid {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1;
+    background-image: 
+        linear-gradient(rgba(66, 133, 244, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(66, 133, 244, 0.05) 1px, transparent 1px);
+    background-size: 30px 30px;
+}
+.aurora-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; filter: blur(80px); }
+.aurora-glow { position: absolute; border-radius: 50%; opacity: 0.1; animation: auroraMove 15s alternate infinite ease-in-out; }
+.aurora-glow.blue { width: 50vw; height: 50vw; background: var(--g-blue); top: -20%; left: -10%; }
+.aurora-glow.red { width: 40vw; height: 40vw; background: var(--g-red); bottom: -10%; right: -10%; }
+@keyframes auroraMove { 0% { transform: translate(0,0); } 100% { transform: translate(5%, 5%); } }
+
+/* Universal Glass Panel */
+.glass-panel {
+    background: rgba(10, 12, 16, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+/* Navbar */
+.vision-nav { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 3rem; border-bottom: 1px solid rgba(66, 133, 244, 0.2); background: rgba(5, 6, 8, 0.9); }
+.logo { font-size: 1.8rem; font-weight: 800; letter-spacing: -1px; }
+.logo .highlight { color: var(--g-blue); }
+.nav-status { display: flex; align-items: center; gap: 0.8rem; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; color: var(--g-green); font-weight: 700; letter-spacing: 1px; }
+.status-dot { width: 10px; height: 10px; background-color: var(--g-green); border-radius: 50%; box-shadow: 0 0 10px var(--g-green); animation: blink 1.5s infinite; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+.btn-github { color: #fff; text-decoration: none; padding: 0.5rem 1rem; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; transition: 0.3s; font-size: 0.9rem; }
+.btn-github:hover { background: #fff; color: #000; }
+
+/* Layout Utama */
+.vision-container { display: flex; gap: 1.5rem; padding: 1.5rem 3rem; flex: 1; height: calc(100vh - 80px); }
+
+/* --- KAMERA AREA --- */
+.scanner-section { flex: 2; display: flex; flex-direction: column; padding: 1.5rem; }
+.scanner-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.cam-info { display: flex; align-items: center; gap: 0.8rem; }
+.cam-info h3 { font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: #e8eaed; }
+.pulse-icon { animation: blink 1s infinite; }
+
+.btn-scan {
+    background: transparent; color: var(--g-blue); border: 2px solid var(--g-blue);
+    padding: 0.6rem 1.5rem; border-radius: 8px; font-family: 'JetBrains Mono', monospace;
+    font-weight: 700; cursor: pointer; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px;
+}
+.btn-scan:hover, .btn-scan.active { background: var(--g-blue); color: #fff; box-shadow: 0 0 20px rgba(66, 133, 244, 0.5); }
+
+.camera-frame {
+    flex: 1; position: relative; border-radius: 8px; overflow: hidden;
+    border: 1px solid rgba(66, 133, 244, 0.3); background: #000;
+}
+
+.scan-target { width: 100%; height: 100%; object-fit: cover; filter: grayscale(50%) contrast(120%); opacity: 0.8; }
+
+/* HUD Corners (Efek Target Kamera) */
+.hud-corner { position: absolute; width: 30px; height: 30px; border: 3px solid var(--g-blue); z-index: 2; }
+.top-left { top: 20px; left: 20px; border-right: none; border-bottom: none; }
+.top-right { top: 20px; right: 20px; border-left: none; border-bottom: none; }
+.bottom-left { bottom: 20px; left: 20px; border-right: none; border-top: none; }
+.bottom-right { bottom: 20px; right: 20px; border-left: none; border-top: none; }
+
+/* Animasi Laser & Overlay */
+.scan-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: repeating-linear-gradient(0deg, rgba(66, 133, 244, 0.05) 0px, rgba(66, 133, 244, 0.05) 1px, transparent 1px, transparent 4px); z-index: 5; opacity: 0; transition: opacity 0.5s; }
+.laser-scanner { position: absolute; top: -10px; left: 0; width: 100%; height: 3px; background: var(--g-blue); box-shadow: 0 0 20px 5px rgba(66, 133, 244, 0.6); display: none; z-index: 10; }
+
+@keyframes scanLine { 0% { top: 0%; } 50% { top: 98%; } 100% { top: 0%; } }
+
+/* Kotak Deteksi Cacat */
+.bounding-box { position: absolute; border: 2px solid var(--g-red); background: rgba(234, 67, 53, 0.1); box-shadow: inset 0 0 15px rgba(234, 67, 53, 0.2), 0 0 10px rgba(234, 67, 53, 0.5); display: none; z-index: 15; animation: glitchBox 0.2s ease-out forwards; }
+.b-scratch { top: 35%; left: 45%; width: 140px; height: 90px; }
+.b-dent { top: 65%; left: 75%; width: 100px; height: 120px; border-color: var(--g-yellow); background: rgba(251, 188, 5, 0.1); box-shadow: inset 0 0 15px rgba(251, 188, 5, 0.2), 0 0 10px rgba(251, 188, 5, 0.5); }
+
+.bounding-box .label { position: absolute; top: -28px; left: -2px; background: var(--g-red); color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; padding: 4px 10px; font-weight: 700; letter-spacing: 1px; }
+.b-dent .label { background: var(--g-yellow); color: #000; }
+
+@keyframes glitchBox { 0% { transform: scale(1.2); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+/* --- TERMINAL AREA --- */
+.terminal-section { flex: 1; display: flex; flex-direction: column; padding: 1.5rem; border-color: rgba(66, 133, 244, 0.2); }
+.terminal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem; margin-bottom: 1rem; }
+.terminal-header h3 { font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; }
+.cpu-stats { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #9aa0a6; }
+
+.terminal-body { flex: 1; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.6rem; padding-right: 10px; line-height: 1.5; }
+.terminal-body::-webkit-scrollbar { width: 6px; }
+.terminal-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+
+.log-info { color: #9aa0a6; }
+.log-process { color: var(--g-blue); }
+.log-warning { color: var(--g-yellow); }
+.log-danger { color: var(--g-red); font-weight: bold; text-shadow: 0 0 8px rgba(234, 67, 53, 0.5); }
+.log-success { color: var(--g-green); }
+
+@media (max-width: 1024px) {
+    .vision-container { flex-direction: column; height: auto; overflow-y: auto; }
+    .camera-frame { height: 400px; }
+    .terminal-section { height: 400px; }
+}
+
+/* =========================================
+   LANDING PAGE VISION STYLES
+   ========================================= */
+
+.hero-vision {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex: 1; /* Mengisi sisa ruang di bawah navbar */
+    padding: 0 20px;
+    z-index: 10;
+    position: relative;
+}
+
+.badge-vision {
+    background: rgba(66, 133, 244, 0.1);
+    border: 1px solid rgba(66, 133, 244, 0.3);
+    padding: 0.6rem 1.5rem;
+    border-radius: 30px;
+    color: #e8eaed;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.vision-title {
+    font-size: 5.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -2px;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.gradient-text-vision {
+    /* Gradien Biru ke Hijau Google */
+    background: linear-gradient(90deg, var(--g-blue), var(--g-green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 15px rgba(66, 133, 244, 0.3));
+}
+
+.vision-subtitle {
+    color: #9aa0a6;
+    font-size: 1.2rem;
+    max-width: 650px;
+    margin-bottom: 3rem;
+    line-height: 1.6;
+}
+
+/* Tombol Launch ala Sci-Fi */
+.btn-launch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: transparent;
+    color: var(--g-blue);
+    border: 2px solid var(--g-blue);
+    padding: 1.2rem 3rem;
+    border-radius: 40px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+    box-shadow: 0 0 20px rgba(66, 133, 244, 0.2), inset 0 0 10px rgba(66, 133, 244, 0.1);
+}
+
+.btn-launch:hover {
+    background: var(--g-blue);
+    color: #fff;
+    box-shadow: 0 0 40px rgba(66, 133, 244, 0.6), inset 0 0 15px rgba(255, 255, 255, 0.3);
+    transform: translateY(-3px);
+}
+
+/* Responsif untuk HP */
+@media (max-width: 768px) {
+    .vision-title { font-size: 3.5rem; }
+    .vision-subtitle { font-size: 1rem; padding: 0 10px; }
+}
+
+/* Tombol Exit Simulator */
+.btn-exit-sim {
+    color: #9aa0a6;
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition: 0.3s;
+    letter-spacing: 0.5px;
+}
+
+.btn-exit-sim:hover {
+    color: var(--g-red); /* Berubah merah saat di-hover */
+    background: rgba(234, 67, 53, 0.1);
+    border-color: rgba(234, 67, 53, 0.3);
+    box-shadow: 0 0 10px rgba(234, 67, 53, 0.2);
+}

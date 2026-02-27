@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Srimaja Vision | AI Defect Detection</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="vision-body">
+
+    <div class="tech-grid"></div>
+    <div class="aurora-bg">
+        <div class="aurora-glow blue" style="opacity: 0.15;"></div>
+        <div class="aurora-glow red" style="opacity: 0.1;"></div>
+    </div>
+
+    <nav class="vision-nav glass-panel-nav">
+        <div style="display: flex; align-items: center; gap: 2rem;">
+            <div class="logo">Srimaja<span class="highlight">Vision.</span></div>
+            <a href="index.html" class="btn-exit-sim">
+                <i class="fas fa-arrow-left"></i> Exit Simulator
+            </a>
+        </div>
+        <div class="nav-status">
+            <span class="status-dot"></span> SYSTEM SECURE & ONLINE
+        </div>
+    </nav>
+
+    <main class="vision-container">
+        
+        <section class="scanner-section glass-panel">
+            <div class="scanner-header">
+                <div class="cam-info">
+                    <i class="fas fa-video pulse-icon" style="color: #EA4335;"></i>
+                    <h3>LIVE FEED: INSPECTION LINE CAM-01</h3>
+                </div>
+                <button class="btn-scan" id="scanBtn">
+                    <i class="fas fa-crosshairs"></i> INITIALIZE AI SCAN
+                </button>
+            </div>
+            
+            <div class="camera-frame">
+                <div class="hud-corner top-left"></div>
+                <div class="hud-corner top-right"></div>
+                <div class="hud-corner bottom-left"></div>
+                <div class="hud-corner bottom-right"></div>
+                
+                <img src="https://images.unsplash.com/photo-1518314916381-77a37c2a49ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Inspection Target" class="scan-target">
+                
+                <div class="laser-scanner" id="laser"></div>
+                <div class="scan-overlay" id="scanOverlay"></div>
+                
+                <div class="bounding-box b-scratch" id="defect-1">
+                    <span class="label">SCRATCH [98.4%]</span>
+                </div>
+                <div class="bounding-box b-dent" id="defect-2">
+                    <span class="label">DENT [85.2%]</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="terminal-section glass-panel">
+            <div class="terminal-header">
+                <h3><i class="fas fa-terminal"></i> SYSTEM.LOG</h3>
+                <div class="cpu-stats">
+                    <span>CPU: <span id="cpu-load">12%</span></span> | 
+                    <span>GPU: <span id="gpu-load" style="color: #34A853;">45%</span></span>
+                </div>
+            </div>
+            
+            <div class="terminal-body" id="terminalLog">
+                <p class="log-info">> VisionGuard OS v2.4 booted successfully.</p>
+                <p class="log-info">> Awaiting visual input from Camera-01...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
